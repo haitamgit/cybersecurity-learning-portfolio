@@ -1,31 +1,50 @@
-<!doctype html><html lang="fr"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Haitam KHOUMRI</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101722;color:#eaf1f9;font:16px/1.6 system-ui}
-main{max-width:1120px;margin:auto;padding:40px 24px}header{border-bottom:1px solid #33425b;padding-bottom:24px;margin-bottom:24px}
-h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.05em;margin:.3em 0}
-h2{line-height:1.2;color:#fff}a{color:#8ce4d0}small,.muted{color:#b4c3d6}
-nav,.actions{display:flex;flex-wrap:wrap;gap:14px}section,article{background:#192435;border:1px solid #33425b;border-radius:12px;padding:20px;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.grid article{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px;border-bottom:1px solid #34445e}
-button,select,input,textarea{font:inherit;padding:8px 12px;border:1px solid #7386a2;border-radius:6px;color:inherit;background:#101722}
-button{color:#10221f;background:#8ce4d0;cursor:pointer;font-weight:650}textarea{width:100%;min-height:180px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
-img{max-width:100%;height:auto}.pill{color:#8ce4d0;letter-spacing:.11em;text-transform:uppercase;font-size:.8rem}
-:focus-visible{outline:3px solid #f1d581;outline-offset:3px}
-@media print{body,section,article{background:white;color:#142336}a,h2,.muted,.pill{color:#142336}button,nav,.actions{display:none}main{padding:0}section,article{break-inside:avoid}}
-</style><main><header><span class="pill">Haitam Khoumri · Portfolio technique</span>
-<h1>Haitam KHOUMRI</h1><p class="muted">Cybersecurity · Purple Team, Reverse Engineering &amp; Cloud Security</p></header>
-<nav><a href="#projects">Projets</a><a href="#formation">Formation</a><a href="#profiles">Profils</a><a href="#watch">Veille</a><a href="#contact">Contact</a></nav>
-<section id="formation"><h2>Formation et recherche de stage</h2>
-<p>Master 2 Informatique, spécialité OPSIE · Université Lumière Lyon 2.</p>
-<p>Stage de fin d’études de six mois à partir du 29 mars 2027 · Lyon, mobilité Paris.</p>
-<p>Expériences en SOC, systèmes et DevOps, et cybersécurité GRC.</p></section>
-<section id="projects"><h2>Projets techniques</h2><div class="grid"><article><h2><a href="purple-team-automation-lab.html">Purple Team Automation Lab</a></h2><p>Replay synthetic Windows and Linux event batches against two rule profiles and persist results in SQLite.</p></article><article><h2><a href="cpp-reverse-engineering-lab.html">C/C++ Reverse Engineering Lab</a></h2><p>Compare original C/C++ programs across build variants and inspect PE or ELF headers.</p></article><article><h2><a href="cloud-security-cosmographer.html">Cloud Security Cosmographer</a></h2><p>Audit a synthetic AWS inventory and compare ten configuration controls.</p></article><article><h2><a href="cybersecurity-ctf-lab.html">Cybersecurity CTF Lab</a></h2><p>Practice six original offline challenges and verify flags against a local demonstration scoreboard.</p></article><article><h2><a href="docker-security-auditor.html">Docker Security Auditor</a></h2><p>Inspect Compose JSON and Dockerfile text without starting audited services.</p></article></div></section>
-<section id="profiles"><h2>Profils techniques</h2><ul><li><a href="https://github.com/haitamgit">GitHub</a></li>
-<li><a href="https://www.root-me.org/Haitam-Khoumri?lang=fr">Root-Me</a></li>
-<li><a href="https://tryhackme.com/p/haitam.khoumri">TryHackMe</a></li></ul></section>
-<section id="watch"><h2>Ressources de veille</h2><ul><li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a></li>
-<li><a href="https://www.synacktiv.com/publications">Publications Synacktiv</a></li>
-<li><a href="https://www.sstic.org/">SSTIC</a></li></ul></section>
-<section id="contact"><h2>Contact professionnel</h2><p><a href="mailto:haitamkhoumri@gmail.com">haitamkhoumri@gmail.com</a> ·
-<a href="https://www.linkedin.com/in/haitamkhoumri/">LinkedIn</a></p></section></main></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio technique de Haitam Khoumri, études de cas et preuves de validation.">
+<title>Portfolio cybersécurité — Haitam Khoumri</title><style>
+:root{color-scheme:dark;--bg:#08111c;--panel:#111f2e;--border:#2a3c4d;--ink:#f3f6f7;--muted:#a9bdcc;--mint:#73e8c1;--lime:#d2f29b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+img{display:block;width:100%;height:auto}.shell{width:min(1200px,100% - 64px);margin-inline:auto}
+.top{border-bottom:1px solid var(--border)}.bar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:750;display:flex;align-items:center;gap:10px}.brand mark{background:var(--mint);color:var(--bg);padding:4px 8px;border-radius:4px;font:700 14px ui-monospace,monospace}
+nav{display:flex;flex-wrap:wrap;gap:20px;color:var(--muted);font-size:.92rem}nav a:hover,.textLink:hover{color:var(--mint)}
+.hero{padding:82px 0 64px;border-bottom:1px solid var(--border);background:radial-gradient(ellipse at 86% 30%,#183648 0,transparent 58%)}
+.split{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+.overline{color:var(--mint);font:650 .76rem ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.4rem,5.75vw,5.2rem);line-height:1.02;letter-spacing:-.065em;margin:19px 0}
+h2{font-size:clamp(1.7rem,3vw,2.65rem);letter-spacing:-.045em;line-height:1.14;margin-bottom:12px}
+h3{font-size:1.16rem;line-height:1.32}.lead{max-width:60ch;color:var(--muted);font-size:1.11rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.button{background:var(--mint);color:var(--bg);padding:11px 16px;border-radius:6px;font-weight:720}.button.secondary{color:var(--ink);background:transparent;border:1px solid var(--border)}
+.figure{margin:0;border:1px solid var(--border);background:#101b28;border-radius:10px;overflow:hidden}
+.callouts{margin:8px 0 0;padding-left:22px}.callouts li{padding-left:4px;margin:6px 0}.callouts li::marker{font-weight:750;color:var(--mint)}.figure img{background:#09121d}.figure figcaption{padding:13px 15px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border)}
+.section{padding:66px 0}.section+.section{border-top:1px solid var(--border)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--border);border-radius:8px;background:var(--panel)}.card:hover{border-color:var(--mint)}.card p{color:var(--muted)}.card small{color:var(--lime);margin-top:auto;font:650 .86rem ui-monospace,monospace}
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:40px}.bio p{color:var(--muted);max-width:65ch}.textLink{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.91rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.flow span{padding:7px 10px;background:var(--panel);border:1px solid var(--border);border-radius:4px;font-size:.86rem}
+.flow b{color:var(--mint);align-self:center}.step{display:grid;grid-template-columns:minmax(230px, .7fr) minmax(0,1.3fr);gap:30px;padding:36px 0;border-top:1px solid var(--border)}
+.step h2{font-size:1.7rem;margin:10px 0 15px}.step p{color:var(--muted);margin:0 0 13px}.step strong{color:var(--ink)}.limit{margin:10px 0 35px;padding:20px;border:1px solid var(--border);border-left:3px solid var(--mint);background:var(--panel)}
+@media(max-width:850px){.split,.step,.bio{grid-template-columns:1fr;gap:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:50px 0}.section{padding:42px 0}}
+@media(max-width:510px){.shell{width:calc(100% - 32px)}.bar{align-items:flex-start;flex-direction:column;padding:15px 0}.grid{grid-template-columns:1fr}.hero{padding:38px 0}.step{padding:26px 0}nav{gap:13px}.card{padding:17px}}
+</style></head>
+<body><header class="top"><div class="shell bar"><a class="brand" href="index.html"><mark>HK</mark> Haitam Khoumri</a>
+<nav aria-label="Navigation principale"><a href="index.html#projects">Études de cas</a><a href="index.html#formation">Profil</a><a href="index.html#contact">Contact</a></nav></div></header>
+<main><section class="hero"><div class="shell split"><div><p class="overline">Stage PFE · Cybersécurité</p>
+<h1>Haitam<br>Khoumri</h1><p class="lead">Validation de détections, analyse de binaires et audit de configurations cloud.</p>
+<div class="actions"><a class="button" href="#projects">Voir les études de cas</a><a class="button secondary" href="#contact">Me contacter</a></div></div>
+<figure class="figure"><img src="captures/case-2-2.png" alt="Désassemblage et décompilation du binaire tariff dans Ghidra"><figcaption>Ghidra 12.2 · Analyse du binaire ELF64 du laboratoire. <ol class="callouts"><li>CMP compare units à 0xA, soit 10. JG prend la branche haute si units est supérieur à 10.</li><li>Ghidra exprime la même condition par units &lt; 0xB, soit units &lt; 11. Pour 11, on passe dans le else.</li></ol></figcaption></figure></div></section>
+<section class="shell section" id="projects"><h2>Études de cas</h2><p class="lead">Démarche, résultats observés et captures avec repères numérotés et légendes.</p><div class="grid"><a class="card" href="purple-team-automation-lab.html"><span class="overline">Détection</span>
+<h3>Automatisation de la validation des détections</h3><p>Campagne de cinq scénarios synthétiques et comparaison de deux profils.</p><small>3/5 → 5/5 <span aria-hidden="true">↗</span></small></a><a class="card" href="cpp-reverse-engineering-lab.html"><span class="overline">Analyse de binaires</span>
+<h3>Analyse statique et dynamique</h3><p>Trois variantes, désassemblage Ghidra et exécution vérifiée dans GDB.</p><small>12 ELF64 <span aria-hidden="true">↗</span></small></a><a class="card" href="cloud-security-cosmographer.html"><span class="overline">Audit cloud</span>
+<h3>Cartographie et durcissement AWS</h3><p>Dix contrôles rejoués sur deux configurations synthétiques.</p><small>10 → 0 <span aria-hidden="true">↗</span></small></a><a class="card" href="cybersecurity-ctf-lab.html"><span class="overline">Laboratoire pédagogique</span>
+<h3>Conception et validation des défis</h3><p>Six défis importés sur une instance CTFd et validés sur un environnement de test.</p><small>6 défis <span aria-hidden="true">↗</span></small></a><a class="card" href="docker-security-auditor.html"><span class="overline">Audit conteneurs</span>
+<h3>Audit statique des configurations Docker</h3><p>Règles de contrôle, recommandations et comparaison de trois jeux de démonstration.</p><small>100 / 84 / 0 <span aria-hidden="true">↗</span></small></a></div></section>
+<section class="shell section bio" id="formation"><div><h2>Profil</h2><p>Master 2 Informatique, spécialité OPSIE · Université Lumière Lyon 2.</p>
+<p>Expériences en SOC, systèmes et DevOps, et cybersécurité GRC.</p></div><div><h2>Disponibilité</h2><p>Stage de fin d’études de six mois à partir du 29 mars 2027. Lyon, mobilité Paris.</p></div></section>
+<section class="shell section bio" id="contact"><div><h2>Contact</h2><p><a class="textLink" href="mailto:haitamkhoumri@gmail.com">haitamkhoumri@gmail.com</a> ·
+<a class="textLink" href="https://www.linkedin.com/in/haitamkhoumri/">LinkedIn</a></p></div><div id="profiles"><h2>Profils techniques</h2>
+<p><a class="textLink" href="https://github.com/haitamgit">GitHub</a> ·
+<a class="textLink" href="https://www.root-me.org/Haitam-Khoumri?lang=fr">Root-Me</a> ·
+<a class="textLink" href="https://tryhackme.com/p/haitam.khoumri">TryHackMe</a></p></div></section><section class="shell section" id="watch"><h2>Veille technique</h2><p class="lead">
+<a class="textLink" href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> ·
+<a class="textLink" href="https://www.synacktiv.com/publications">Publications Synacktiv</a> ·
+<a class="textLink" href="https://www.sstic.org/">SSTIC</a></p></section></main><footer><div class="shell">Haitam Khoumri · Projets personnels réalisés avec l’assistance de Codex</div></footer></body></html>

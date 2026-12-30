@@ -1,21 +1,43 @@
-<!doctype html><html lang="fr"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Docker Security Auditor</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101722;color:#eaf1f9;font:16px/1.6 system-ui}
-main{max-width:1120px;margin:auto;padding:40px 24px}header{border-bottom:1px solid #33425b;padding-bottom:24px;margin-bottom:24px}
-h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.05em;margin:.3em 0}
-h2{line-height:1.2;color:#fff}a{color:#8ce4d0}small,.muted{color:#b4c3d6}
-nav,.actions{display:flex;flex-wrap:wrap;gap:14px}section,article{background:#192435;border:1px solid #33425b;border-radius:12px;padding:20px;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.grid article{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px;border-bottom:1px solid #34445e}
-button,select,input,textarea{font:inherit;padding:8px 12px;border:1px solid #7386a2;border-radius:6px;color:inherit;background:#101722}
-button{color:#10221f;background:#8ce4d0;cursor:pointer;font-weight:650}textarea{width:100%;min-height:180px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
-img{max-width:100%;height:auto}.pill{color:#8ce4d0;letter-spacing:.11em;text-transform:uppercase;font-size:.8rem}
-:focus-visible{outline:3px solid #f1d581;outline-offset:3px}
-@media print{body,section,article{background:white;color:#142336}a,h2,.muted,.pill{color:#142336}button,nav,.actions{display:none}main{padding:0}section,article{break-inside:avoid}}
-</style><main><header><span class="pill">Haitam Khoumri · Portfolio technique</span>
-<h1>Docker Security Auditor</h1><p class="muted">Inspect Compose JSON and Dockerfile text without starting audited services.</p></header>
-<nav><a href="index.html">Portfolio</a></nav>
-<section><h2>Architecture</h2><p>Navigateur local → serveur Python → règles et données du laboratoire.</p>
-<p>Port de démonstration locale 8105. Réalisation assistée par Codex.</p></section>
-<section><h2>Capture de démonstration</h2><img src="captures/05.png" alt="Interface de Docker Security Auditor"></section></main></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Repérer des écarts de configuration avant le démarrage des services, puis expliquer les recommandations et les limites du barème.">
+<title>Docker Security Auditor — Haitam Khoumri</title><style>
+:root{color-scheme:dark;--bg:#08111c;--panel:#111f2e;--border:#2a3c4d;--ink:#f3f6f7;--muted:#a9bdcc;--mint:#73e8c1;--lime:#d2f29b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+img{display:block;width:100%;height:auto}.shell{width:min(1200px,100% - 64px);margin-inline:auto}
+.top{border-bottom:1px solid var(--border)}.bar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:750;display:flex;align-items:center;gap:10px}.brand mark{background:var(--mint);color:var(--bg);padding:4px 8px;border-radius:4px;font:700 14px ui-monospace,monospace}
+nav{display:flex;flex-wrap:wrap;gap:20px;color:var(--muted);font-size:.92rem}nav a:hover,.textLink:hover{color:var(--mint)}
+.hero{padding:82px 0 64px;border-bottom:1px solid var(--border);background:radial-gradient(ellipse at 86% 30%,#183648 0,transparent 58%)}
+.split{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+.overline{color:var(--mint);font:650 .76rem ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.4rem,5.75vw,5.2rem);line-height:1.02;letter-spacing:-.065em;margin:19px 0}
+h2{font-size:clamp(1.7rem,3vw,2.65rem);letter-spacing:-.045em;line-height:1.14;margin-bottom:12px}
+h3{font-size:1.16rem;line-height:1.32}.lead{max-width:60ch;color:var(--muted);font-size:1.11rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.button{background:var(--mint);color:var(--bg);padding:11px 16px;border-radius:6px;font-weight:720}.button.secondary{color:var(--ink);background:transparent;border:1px solid var(--border)}
+.figure{margin:0;border:1px solid var(--border);background:#101b28;border-radius:10px;overflow:hidden}
+.callouts{margin:8px 0 0;padding-left:22px}.callouts li{padding-left:4px;margin:6px 0}.callouts li::marker{font-weight:750;color:var(--mint)}.figure img{background:#09121d}.figure figcaption{padding:13px 15px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border)}
+.section{padding:66px 0}.section+.section{border-top:1px solid var(--border)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--border);border-radius:8px;background:var(--panel)}.card:hover{border-color:var(--mint)}.card p{color:var(--muted)}.card small{color:var(--lime);margin-top:auto;font:650 .86rem ui-monospace,monospace}
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:40px}.bio p{color:var(--muted);max-width:65ch}.textLink{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.91rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.flow span{padding:7px 10px;background:var(--panel);border:1px solid var(--border);border-radius:4px;font-size:.86rem}
+.flow b{color:var(--mint);align-self:center}.step{display:grid;grid-template-columns:minmax(230px, .7fr) minmax(0,1.3fr);gap:30px;padding:36px 0;border-top:1px solid var(--border)}
+.step h2{font-size:1.7rem;margin:10px 0 15px}.step p{color:var(--muted);margin:0 0 13px}.step strong{color:var(--ink)}.limit{margin:10px 0 35px;padding:20px;border:1px solid var(--border);border-left:3px solid var(--mint);background:var(--panel)}
+@media(max-width:850px){.split,.step,.bio{grid-template-columns:1fr;gap:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:50px 0}.section{padding:42px 0}}
+@media(max-width:510px){.shell{width:calc(100% - 32px)}.bar{align-items:flex-start;flex-direction:column;padding:15px 0}.grid{grid-template-columns:1fr}.hero{padding:38px 0}.step{padding:26px 0}nav{gap:13px}.card{padding:17px}}
+</style></head>
+<body><header class="top"><div class="shell bar"><a class="brand" href="index.html"><mark>HK</mark> Haitam Khoumri</a>
+<nav aria-label="Navigation principale"><a href="index.html#projects">Études de cas</a><a href="index.html#formation">Profil</a><a href="index.html#contact">Contact</a></nav></div></header>
+<main><section class="hero"><div class="shell"><a class="textLink" href="index.html#projects">← Études de cas</a>
+<p class="overline" style="margin-top:32px">Audit conteneurs</p><h1>Docker Security Auditor</h1><p class="lead">Repérer des écarts de configuration avant le démarrage des services, puis expliquer les recommandations et les limites du barème.</p>
+<div aria-label="Déroulé du projet" class="flow"><span>Dockerfile / JSON</span><b aria-hidden="true">→</b><span>Règles statiques</span><b aria-hidden="true">→</b><span>Constats</span><b aria-hidden="true">→</b><span>Restitution</span></div><div class="actions"><a class="button secondary" href="https://github.com/haitamgit/docker-security-auditor">Code sur GitHub</a></div></div></section>
+<div class="shell section"><section class="step"><div><p class="overline">Étape 1</p><h2>Identifier les profils de référence</h2>
+<p>Un ensemble de profils contrastés permet de vérifier que le barème réagit à des écarts distincts.</p><p><strong>Mise en œuvre.</strong> Définir trois configurations de démonstration et les soumettre au moteur sans lancer les services concernés.</p>
+<p><strong>Résultat.</strong> Les scores des jeux sécurisé, intermédiaire et risqué sont respectivement de 100, 84 et 0.</p></div>
+<figure class="figure"><img src="captures/case-5-1.png" alt="Identifier les profils de référence"><figcaption>Le tableau de comparaison permet de relier les trois scores aux jeux de référence. Capture réelle recadrée et annotée. <ol class="callouts"><li>La comparaison relie les profils sécurisé, intermédiaire et risqué à leurs scores de démonstration.</li></ol></figcaption></figure></section><section class="step"><div><p class="overline">Étape 2</p><h2>Transformer un écart en action</h2>
+<p>Un contrôle est utile si le lecteur sait quoi corriger.</p><p><strong>Mise en œuvre.</strong> Détecter, entre autres, les privilèges, l’usage root, les montages sensibles et les ports exposés. Faire apparaître une recommandation pour chaque constat.</p>
+<p><strong>Résultat.</strong> Le jeu risqué remonte les écarts attendus. Le contrôle des montages couvre les sous-chemins sensibles et écarte les volumes nommés.</p></div>
+<figure class="figure"><img src="captures/case-5-2.png" alt="Transformer un écart en action"><figcaption>Le tableau associe un type d’écart, une sévérité et une recommandation. Capture réelle recadrée et annotée. <ol class="callouts"><li>Le profil risqué obtient 0/100 selon le barème du laboratoire.</li><li>Chaque constat indique un contrôle et la recommandation associée.</li></ol></figcaption></figure></section><section class="step"><div><p class="overline">Étape 3</p><h2>Contrôler la saisie et la sortie</h2>
+<p>La validation des entrées évite de produire un rapport sur une configuration malformée.</p><p><strong>Mise en œuvre.</strong> Rejouer la soumission du formulaire et refuser le JSON invalide. Vérifier les exports de démonstration et les parcours des trois profils.</p>
+<p><strong>Résultat.</strong> Les assertions navigateur couvrent le formulaire, le refus invalide, les trois profils et les formats d’export.</p></div>
+<figure class="figure"><img src="captures/case-5-3.png" alt="Contrôler la saisie et la sortie"><figcaption>Ces champs sont les entrées réellement soumises au scanner. Le journal distinct atteste le refus d’une saisie invalide. Capture réelle recadrée et annotée. <ol class="callouts"><li>Le Dockerfile et le bouton de soumission sont visibles. Le test de validation est consigné dans le journal.</li></ol></figcaption></figure></section><section class="limit"><h3>Périmètre du résultat</h3><p>Le barème est propre au laboratoire. Un score élevé ne constitue pas une attestation de sécurité. L’audit ne décrit pas l’état d’un conteneur en cours d’exécution.</p></section></div></main><footer><div class="shell">Haitam Khoumri · Projets personnels réalisés avec l’assistance de Codex</div></footer></body></html>

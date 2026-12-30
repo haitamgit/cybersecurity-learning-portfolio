@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -28,7 +29,20 @@ class SiteTests(unittest.TestCase):
             parser=Links()
             parser.feed(file.read_text(encoding='utf-8'))
             for link in parser.links:
-                if link.startswith('#'):
-                    self.assertIn(link[1:],parser.ids)
-                elif ':' not in link:
-                    self.assertTrue((app.PUBLIC/link).is_file(),link)
+                target = urlsplit(link)
+                if target.scheme or target.netloc:
+                    continue
+                destination = app.PUBLIC / target.path if target.path else file
+                self.assertTrue(destination.is_file(), link)
+                if target.fragment:
+                    linked_page = Links()
+                    linked_page.feed(destination.read_text(encoding='utf-8'))
+                    self.assertIn(target.fragment, linked_page.ids, link)
+
+    def test_case_studies_have_three_captioned_steps(self):
+        for file in app.PUBLIC.glob('*.html'):
+            if file.name == 'index.html':
+                continue
+            document = file.read_text(encoding='utf-8')
+            self.assertEqual(document.count('<section class="step">'), 3, file.name)
+            self.assertEqual(document.count('<figcaption>'), 3, file.name)

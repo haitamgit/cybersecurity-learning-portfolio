@@ -1,21 +1,43 @@
-<!doctype html><html lang="fr"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Cybersecurity CTF Lab</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101722;color:#eaf1f9;font:16px/1.6 system-ui}
-main{max-width:1120px;margin:auto;padding:40px 24px}header{border-bottom:1px solid #33425b;padding-bottom:24px;margin-bottom:24px}
-h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.05em;margin:.3em 0}
-h2{line-height:1.2;color:#fff}a{color:#8ce4d0}small,.muted{color:#b4c3d6}
-nav,.actions{display:flex;flex-wrap:wrap;gap:14px}section,article{background:#192435;border:1px solid #33425b;border-radius:12px;padding:20px;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.grid article{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px;border-bottom:1px solid #34445e}
-button,select,input,textarea{font:inherit;padding:8px 12px;border:1px solid #7386a2;border-radius:6px;color:inherit;background:#101722}
-button{color:#10221f;background:#8ce4d0;cursor:pointer;font-weight:650}textarea{width:100%;min-height:180px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
-img{max-width:100%;height:auto}.pill{color:#8ce4d0;letter-spacing:.11em;text-transform:uppercase;font-size:.8rem}
-:focus-visible{outline:3px solid #f1d581;outline-offset:3px}
-@media print{body,section,article{background:white;color:#142336}a,h2,.muted,.pill{color:#142336}button,nav,.actions{display:none}main{padding:0}section,article{break-inside:avoid}}
-</style><main><header><span class="pill">Haitam Khoumri · Portfolio technique</span>
-<h1>Cybersecurity CTF Lab</h1><p class="muted">Practice six original offline challenges and verify flags against a local demonstration scoreboard.</p></header>
-<nav><a href="index.html">Portfolio</a></nav>
-<section><h2>Architecture</h2><p>Navigateur local → serveur Python → règles et données du laboratoire.</p>
-<p>Port de démonstration locale 8104. Réalisation assistée par Codex.</p></section>
-<section><h2>Capture de démonstration</h2><img src="captures/04.png" alt="Interface de Cybersecurity CTF Lab"></section></main></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Proposer des exercices courts, progressifs et vérifiables en local, avec un parcours reproductible du catalogue à la soumission.">
+<title>Cybersecurity CTF Lab — Haitam Khoumri</title><style>
+:root{color-scheme:dark;--bg:#08111c;--panel:#111f2e;--border:#2a3c4d;--ink:#f3f6f7;--muted:#a9bdcc;--mint:#73e8c1;--lime:#d2f29b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+img{display:block;width:100%;height:auto}.shell{width:min(1200px,100% - 64px);margin-inline:auto}
+.top{border-bottom:1px solid var(--border)}.bar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:750;display:flex;align-items:center;gap:10px}.brand mark{background:var(--mint);color:var(--bg);padding:4px 8px;border-radius:4px;font:700 14px ui-monospace,monospace}
+nav{display:flex;flex-wrap:wrap;gap:20px;color:var(--muted);font-size:.92rem}nav a:hover,.textLink:hover{color:var(--mint)}
+.hero{padding:82px 0 64px;border-bottom:1px solid var(--border);background:radial-gradient(ellipse at 86% 30%,#183648 0,transparent 58%)}
+.split{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+.overline{color:var(--mint);font:650 .76rem ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.4rem,5.75vw,5.2rem);line-height:1.02;letter-spacing:-.065em;margin:19px 0}
+h2{font-size:clamp(1.7rem,3vw,2.65rem);letter-spacing:-.045em;line-height:1.14;margin-bottom:12px}
+h3{font-size:1.16rem;line-height:1.32}.lead{max-width:60ch;color:var(--muted);font-size:1.11rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.button{background:var(--mint);color:var(--bg);padding:11px 16px;border-radius:6px;font-weight:720}.button.secondary{color:var(--ink);background:transparent;border:1px solid var(--border)}
+.figure{margin:0;border:1px solid var(--border);background:#101b28;border-radius:10px;overflow:hidden}
+.callouts{margin:8px 0 0;padding-left:22px}.callouts li{padding-left:4px;margin:6px 0}.callouts li::marker{font-weight:750;color:var(--mint)}.figure img{background:#09121d}.figure figcaption{padding:13px 15px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border)}
+.section{padding:66px 0}.section+.section{border-top:1px solid var(--border)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--border);border-radius:8px;background:var(--panel)}.card:hover{border-color:var(--mint)}.card p{color:var(--muted)}.card small{color:var(--lime);margin-top:auto;font:650 .86rem ui-monospace,monospace}
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:40px}.bio p{color:var(--muted);max-width:65ch}.textLink{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.91rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.flow span{padding:7px 10px;background:var(--panel);border:1px solid var(--border);border-radius:4px;font-size:.86rem}
+.flow b{color:var(--mint);align-self:center}.step{display:grid;grid-template-columns:minmax(230px, .7fr) minmax(0,1.3fr);gap:30px;padding:36px 0;border-top:1px solid var(--border)}
+.step h2{font-size:1.7rem;margin:10px 0 15px}.step p{color:var(--muted);margin:0 0 13px}.step strong{color:var(--ink)}.limit{margin:10px 0 35px;padding:20px;border:1px solid var(--border);border-left:3px solid var(--mint);background:var(--panel)}
+@media(max-width:850px){.split,.step,.bio{grid-template-columns:1fr;gap:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:50px 0}.section{padding:42px 0}}
+@media(max-width:510px){.shell{width:calc(100% - 32px)}.bar{align-items:flex-start;flex-direction:column;padding:15px 0}.grid{grid-template-columns:1fr}.hero{padding:38px 0}.step{padding:26px 0}nav{gap:13px}.card{padding:17px}}
+</style></head>
+<body><header class="top"><div class="shell bar"><a class="brand" href="index.html"><mark>HK</mark> Haitam Khoumri</a>
+<nav aria-label="Navigation principale"><a href="index.html#projects">Études de cas</a><a href="index.html#formation">Profil</a><a href="index.html#contact">Contact</a></nav></div></header>
+<main><section class="hero"><div class="shell"><a class="textLink" href="index.html#projects">← Études de cas</a>
+<p class="overline" style="margin-top:32px">Laboratoire pédagogique</p><h1>Cybersecurity CTF Lab</h1><p class="lead">Proposer des exercices courts, progressifs et vérifiables en local, avec un parcours reproductible du catalogue à la soumission.</p>
+<div aria-label="Déroulé du projet" class="flow"><span>Défi + ressource</span><b aria-hidden="true">→</b><span>Indice</span><b aria-hidden="true">→</b><span>Soumission</span><b aria-hidden="true">→</b><span>Verdict et score</span></div></div></section>
+<div class="shell section"><section class="step"><div><p class="overline">Étape 1</p><h2>Construire le parcours</h2>
+<p>Des thématiques distinctes permettent de pratiquer plusieurs méthodes de lecture et d’analyse.</p><p><strong>Mise en œuvre.</strong> Organiser six défis locaux avec une ressource, un indice et un résultat attendu. Le parcours de démonstration couvre notamment journaux, programme et stockage.</p>
+<p><strong>Résultat.</strong> Les six entrées, leurs pièces et leurs indices ont été exercés dans Chrome.</p></div>
+<figure class="figure"><img src="captures/case-4-1.png" alt="Construire le parcours"><figcaption>Le catalogue affiche les six défis et leurs catégories. Capture réelle recadrée et annotée. <ol class="callouts"><li>Six cartes : chaque défi possède une catégorie, un titre et un état de résolution.</li></ol></figcaption></figure></section><section class="step"><div><p class="overline">Étape 2</p><h2>Vérifier le flux participant</h2>
+<p>Le participant doit pouvoir faire la différence entre un essai rejeté et une résolution confirmée.</p><p><strong>Mise en œuvre.</strong> Soumettre un essai incorrect, puis une réponse correcte sur le compte de validation. Contrôler le verdict et la mise à jour des points.</p>
+<p><strong>Résultat.</strong> Les chemins de rejet puis d’acceptation ont été rejoués pour les six défis sur l’instance CTFd éphémère.</p></div>
+<figure class="figure"><img src="captures/case-4-2.png" alt="Vérifier le flux participant"><figcaption>La fiche de démonstration montre la confirmation de validation. Aucune réponse n’est reproduite. Capture réelle recadrée et annotée. <ol class="callouts"><li>Le verdict « Flag accepté » est visible après soumission. Le champ de réponse est vide.</li></ol></figcaption></figure></section><section class="step"><div><p class="overline">Étape 3</p><h2>Importer et isoler la preuve</h2>
+<p>La recette d’installation doit être rejouable et le score de test clairement identifié.</p><p><strong>Mise en œuvre.</strong> Importer deux fois le catalogue sur une instance de test pour vérifier l’absence de doublon. Installer ensuite le catalogue sur l’instance permanente et révoquer le jeton temporaire.</p>
+<p><strong>Résultat.</strong> Six défis, six indices et six flags ont été vérifiés dans CTFd permanent. Le compte éphémère de validation a totalisé 450 points.</p></div>
+<figure class="figure"><img src="captures/case-4-3.png" alt="Importer et isoler la preuve"><figcaption>Le classement illustré correspond au participant de validation de l’instance éphémère. Capture réelle recadrée et annotée. <ol class="callouts"><li>Le classement montre le participant de validation et ses 450 points. Ce résultat est réservé au compte de test.</li></ol></figcaption></figure></section><section class="limit"><h3>Périmètre du résultat</h3><p>Les 450 points appartiennent à un compte de test sur une instance éphémère. Le laboratoire permanent contient les défis et les réponses restent dans le dépôt privé.</p></section></div></main><footer><div class="shell">Haitam Khoumri · Projets personnels réalisés avec l’assistance de Codex</div></footer></body></html>
