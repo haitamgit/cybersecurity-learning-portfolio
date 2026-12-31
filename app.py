@@ -15,7 +15,13 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(b'ok')
             return
         parts = path.strip('/').split('/')
-        if not (path == '/' or (len(parts) == 1 and parts[0].endswith('.html'))
+        dossier_file = (
+            parts[0] in {'01-Laboratoires', '02-CTF', '03-Plateformes', 'ressources'}
+            and all(part not in {'', '.', '..'} and '\\' not in part and ':' not in part for part in parts)
+            and Path(parts[-1]).suffix in {'.html', '.png', '.css', '.pdf', '.zip', '.txt'}
+        )
+        if not (path in {'/', '/Synthese.pdf', '/Sources_Overleaf.zip'} or dossier_file
+                or (len(parts) == 1 and parts[0].endswith('.html'))
                 or (len(parts) == 2 and parts[0] == 'captures' and parts[1].endswith('.png'))):
             self.send_error(404)
             return

@@ -1,0 +1,4 @@
+Exercice de chiffrement manuel
+Alphabet : ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Texte clair : NACRE
+Décalage : +2
