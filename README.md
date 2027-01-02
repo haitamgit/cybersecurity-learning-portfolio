@@ -57,6 +57,12 @@ Le site réunit les projets, le CTF et les preuves des plateformes. Les pages, l
 | [Hack The Box Academy](03-Plateformes/Hack-The-Box/index.html#validations) | Intro to Academy, Linux Fundamentals et Windows Fundamentals. Windows Fundamentals est terminé avec **15 sections sur 15**. |
 | [TryHackMe](03-Plateformes/TryHackMe/index.html#validations) | Intro to Logs et Introduction to SIEM, chacune à **100 %** et avec **7 tâches validées**. |
 
+## Contribution externe · Planning Poker
+
+Contribution à un projet d’équipe. J’ai mis à jour le workflow d’intégration continue .github/workflows/ci.yml, notamment les permissions de GitHub Actions.
+
+[Dépôt public Planning Poker](https://github.com/melissa-aliouche/Planning_poker) · [Voir le commit de haitamgit](https://github.com/melissa-aliouche/Planning_poker/commit/c889bb4c48074743c59f505fc2bbb365690dd76f)
+
 ## Démarche commune
 
 1. Définir la question, les données de référence et le résultat attendu.
