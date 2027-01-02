@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport technique · Haitam Khoumri</title>
+<link rel="stylesheet" href="../ressources/style.css">
+<style>
+.report{max-width:980px;margin-inline:auto;padding-inline:clamp(16px,4vw,36px)}
+.report h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.04;max-width:13ch}
+.report p{line-height:1.62}.chapter{padding-block:42px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.chapter h2{color:var(--mint);line-height:1.18}
+.intro{max-width:74ch;font-size:1.08rem}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;padding-left:1.45rem}
+.toc a,.report .text{color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
+.pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;padding:0;list-style:none;counter-reset:stage}
+.pipeline li{counter-increment:stage;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--mint);padding:12px;border-radius:6px;min-width:0}
+.pipeline strong,.pipeline span{display:block}.pipeline strong::before{content:counter(stage) " · ";color:var(--mint)}
+.pipeline span{color:var(--muted);font-size:.92rem;margin-top:3px}
+.methods{padding-left:1.55rem}.methods li{padding-left:.2rem;margin-bottom:1rem}.methods h3{font-size:1rem;margin-bottom:.3rem}.methods p{margin:0;max-width:76ch}
+.evidence{margin:1rem 0 1.65rem;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.image-link{display:block;background:#0b1420}.image-link img{display:block;width:100%;height:auto;object-fit:contain}
+.evidence figcaption{padding:12px 16px}.evidence figcaption span{display:block;color:var(--gold);font-size:.85rem}
+.evidence figcaption strong{display:block;margin:.2rem 0}.evidence figcaption p{margin:0}
+.finding{border-left:3px solid var(--gold);padding:.7rem 1rem;background:var(--panel);margin-block:1.5rem}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;vertical-align:top;border-bottom:1px solid var(--line)}
+.report a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media print{body{background:white;color:#142332}header,footer,.toc{display:none}.report{max-width:none;padding:0}.hero{background:none}.chapter h2,.report a,.pipeline strong::before,.evidence figcaption span{color:#174b62}.pipeline li,.evidence,.finding{background:#f4f7fa;color:#142332}.pipeline span{color:#34445a}.evidence{break-inside:avoid}.evidence img{max-height:142mm}.chapter h2,.chapter h3{break-after:avoid}}
+</style></head>
+<body><header class="header"><div class="shell top"><a class="brand" href="../index.html"><strong>HK</strong> Haitam Khoumri</a>
+<nav class="nav" aria-label="Navigation principale"><a href="../01-Laboratoires/index.html">Laboratoires</a><a href="../02-CTF/index.html">CTF local</a><a href="../03-Plateformes/index.html">Plateformes</a></nav>
+</div></header>
+<main><div class="hero"><div class="report">
+<p class="kicker">Haitam Khoumri</p><h1>Rapport technique de cybersécurité</h1>
+<p class="lead">Six projets reliés par une même démarche : définir le résultat attendu, exécuter des essais contrôlés et conserver les preuves qui expliquent le résultat.</p>
+</div></div><div class="report">
+<section class="chapter" id="ensemble"><h2>Vue d’ensemble</h2>
+<p class="intro">Le dossier couvre la validation de détections, l’analyse de binaires, l’audit AWS, un laboratoire CTF, l’audit Docker et le portfolio qui réunit ces travaux. Le parcours d’apprentissage complète les projets avec des validations visibles sur les comptes des plateformes.</p>
+<ol class="pipeline" aria-label="Workflow général"><li><strong>Cadrage</strong><span>Question et périmètre</span></li><li><strong>Préparation</strong><span>Données et environnement</span></li><li><strong>Exécution</strong><span>Scénarios et contrôles</span></li><li><strong>Vérification</strong><span>Résultats et captures</span></li><li><strong>Publication</strong><span>Rapport et fiches GitHub</span></li></ol>
+<nav aria-label="Sommaire"><h3>Sommaire</h3><ol class="toc">
+<li><a href="#deep-purple">Deep Purple</a></li><li><a href="#reverse">Reverse Engineering</a></li><li><a href="#cloud">Audit AWS</a></li><li><a href="#ctf">Laboratoire CTF</a></li><li><a href="#docker">Audit Docker</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#plateformes">Parcours vérifié</a></li><li><a href="#bilan">Bilan de validation</a></li>
+</ol></nav></section>
+<section class="chapter" id="deep-purple">
+<h2>Deep Purple · Validation de détections</h2>
+<p class="intro">Lorsqu’une campagne donne un meilleur résultat, il faut pouvoir attribuer l’écart à une modification de règle. Deep Purple rejoue les mêmes scénarios avec deux profils de détection et conserve les décisions pour qu’elles soient vérifiables.</p>
+<ol class="pipeline" aria-label="Fonctionnement"><li><strong>Entrées</strong><span>Cinq scénarios</span></li><li><strong>Exécution</strong><span>Même lot, deux profils</span></li><li><strong>Vérification</strong><span>Verdicts et contrôles négatifs</span></li><li><strong>Traçabilité</strong><span>Historique et export</span></li></ol>
+<h3>Démarche</h3>
+<ol class="methods"><li><h3>Établir le jeu de référence</h3><p>Cinq scénarios couvrent des événements Windows ou Linux. Les événements et les règles sont gérés séparément pour conserver les mêmes entrées d’une campagne à l’autre.</p></li><li><h3>Comparer les profils</h3><p>Le profil initial exige huit échecs répétés. Le profil ajusté en exige cinq et ajoute la prise en compte d’un événement de modification de la journalisation. La campagne compare les deux verdicts pour chaque scénario.</p></li><li><h3>Contrôler les erreurs et la persistance</h3><p>Un lot incomplet et une plateforme incorrecte servent de tests négatifs. Les décisions, associées à leur scénario et à leur profil, sont enregistrées dans SQLite. La relecture après redémarrage vérifie la conservation de l’historique.</p></li></ol>
+<h3>Résultats et preuves</h3>
+<figure class="evidence" id="figure-1">
+<a class="image-link" href="../ressources/visuels/case-1-1.png" aria-label="Agrandir la figure 1"><img src="../ressources/visuels/case-1-1.png" alt="Comparaison des deux profils" loading="lazy"></a>
+<figcaption><span>Figure 1</span><strong>Comparaison des deux profils</strong><p>Sur un jeu inchangé, la campagne montre 3 détections sur 5 avec le profil initial et 5 sur 5 avec le profil ajusté. Les trois décisions déjà correctes restent couvertes.</p></figcaption>
+</figure><figure class="evidence" id="figure-2">
+<a class="image-link" href="../ressources/visuels/purple-code.png" aria-label="Agrandir la figure 2"><img src="../ressources/visuels/purple-code.png" alt="Conditions appliquées par le moteur" loading="lazy"></a>
+<figcaption><span>Figure 2</span><strong>Conditions appliquées par le moteur</strong><p>Le code visible rattache le verdict au type d’événement, à la plateforme et au seuil. Le lot contenant cinq échecs satisfait la condition ajustée.</p></figcaption>
+</figure><figure class="evidence" id="figure-3">
+<a class="image-link" href="../ressources/visuels/case-1-3.png" aria-label="Agrandir la figure 3"><img src="../ressources/visuels/case-1-3.png" alt="Historique de la campagne" loading="lazy"></a>
+<figcaption><span>Figure 3</span><strong>Historique de la campagne</strong><p>L’interface associe la campagne aux verdicts enregistrés. Cette trace rend possible la relecture des essais lors de la comparaison.</p></figcaption>
+</figure><figure class="evidence" id="figure-4">
+<a class="image-link" href="../ressources/visuels/docker-hub.png" aria-label="Agrandir la figure 4"><img src="../ressources/visuels/docker-hub.png" alt="Image Deep Purple sur Docker Hub" loading="lazy"></a>
+<figcaption><span>Figure 4</span><strong>Image Deep Purple sur Docker Hub</strong><p>Le tag affiché identifie la version distribuée. Les verdicts, eux, sont documentés dans la campagne du laboratoire.</p></figcaption>
+</figure>
+<p class="finding">Deux manqués corrigés sur les cinq scénarios synthétiques. Le taux de détection en production n’a pas été mesuré.</p>
+<p><a class="text" href="../01-Laboratoires/Purple-Team/index.html">Ouvrir la fiche du projet ↗</a></p>
+</section><section class="chapter" id="reverse">
+<h2>Reverse Engineering · Analyse statique et dynamique</h2>
+<p class="intro">L’objectif était de vérifier que la condition repérée dans un exécutable correspond au comportement réellement observé. Deux valeurs à la frontière du seuil permettent de suivre les deux chemins sur le même programme.</p>
+<ol class="pipeline" aria-label="Fonctionnement"><li><strong>Sources</strong><span>Programmes C et C++</span></li><li><strong>Compilation</strong><span>Variantes ELF64</span></li><li><strong>Analyse statique</strong><span>Seuil dans Ghidra</span></li><li><strong>Validation</strong><span>Deux essais GDB</span></li></ol>
+<h3>Démarche</h3>
+<ol class="methods"><li><h3>Compiler et inventorier</h3><p>CMake et GCC/G++ ont produit douze exécutables ELF64 x86-64, soit quatre cibles dans les variantes debug, optimized et stripped. Cette séparation permet de comparer les informations disponibles dans chaque binaire.</p></li><li><h3>Formuler une hypothèse avec Ghidra</h3><p>L’analyse statique de tariff localise la comparaison autour du seuil de 10 et les deux calculs possibles. Elle permet de choisir les entrées 10 et 11 pour isoler le changement de branche.</p></li><li><h3>Vérifier dans GDB</h3><p>Le débogueur relève l’argument au point d’arrêt et la valeur de retour. L’entrée 10 donne 20 et l’entrée 11 donne 23. L’atelier hors ligne présente ces essais enregistrés et la condition qui les sépare.</p></li></ol>
+<h3>Résultats et preuves</h3>
+<figure class="evidence" id="figure-5">
+<a class="image-link" href="../ressources/visuels/linux-wsl-native.png" aria-label="Agrandir la figure 5"><img src="../ressources/visuels/linux-wsl-native.png" alt="Environnement Linux de compilation" loading="lazy"></a>
+<figcaption><span>Figure 5</span><strong>Environnement Linux de compilation</strong><p>uname identifie le noyau WSL 2 et os-release identifie le conteneur Debian. Les versions des outils situent l’environnement des essais.</p></figcaption>
+</figure><figure class="evidence" id="figure-6">
+<a class="image-link" href="../ressources/visuels/case-2-1.png" aria-label="Agrandir la figure 6"><img src="../ressources/visuels/case-2-1.png" alt="Inventaire des binaires" loading="lazy"></a>
+<figcaption><span>Figure 6</span><strong>Inventaire des binaires</strong><p>Les colonnes de l’inventaire distinguent les trois variantes. Elles fixent l’architecture et le format du périmètre analysé.</p></figcaption>
+</figure><figure class="evidence" id="figure-7">
+<a class="image-link" href="../ressources/visuels/ghidra-native.png" aria-label="Agrandir la figure 7"><img src="../ressources/visuels/ghidra-native.png" alt="Comparaison et chemins dans Ghidra" loading="lazy"></a>
+<figcaption><span>Figure 7</span><strong>Comparaison et chemins dans Ghidra</strong><p>La comparaison du paramètre autour du seuil de 10 fait apparaître deux chemins de calcul. Cette figure explique le choix des deux entrées vérifiées.</p></figcaption>
+</figure><figure class="evidence" id="figure-8">
+<a class="image-link" href="../ressources/visuels/gdb-native.png" aria-label="Agrandir la figure 8"><img src="../ressources/visuels/gdb-native.png" alt="Vérification dynamique dans GDB" loading="lazy"></a>
+<figcaption><span>Figure 8</span><strong>Vérification dynamique dans GDB</strong><p>Le point d’arrêt montre units=11, puis l’exécution retourne 23 et se termine normalement. L’atelier documente également l’essai voisin qui retourne 20.</p></figcaption>
+</figure><figure class="evidence" id="figure-9">
+<a class="image-link" href="../ressources/visuels/case-2-2.png" aria-label="Agrandir la figure 9"><img src="../ressources/visuels/case-2-2.png" alt="Branche basse dans l’atelier" loading="lazy"></a>
+<figcaption><span>Figure 9</span><strong>Branche basse dans l’atelier</strong><p>La valeur 10 satisfait la comparaison du seuil. Le résultat GDB associé à ce chemin est 20.</p></figcaption>
+</figure><figure class="evidence" id="figure-10">
+<a class="image-link" href="../ressources/visuels/case-2-3.png" aria-label="Agrandir la figure 10"><img src="../ressources/visuels/case-2-3.png" alt="Branche haute dans l’atelier" loading="lazy"></a>
+<figcaption><span>Figure 10</span><strong>Branche haute dans l’atelier</strong><p>La valeur 11 franchit le seuil. Le résultat GDB associé à ce chemin est 23.</p></figcaption>
+</figure>
+<p class="finding">La lecture statique et les deux essais concordent sur le comportement de tariff à la frontière du seuil.</p>
+<p><a class="text" href="../01-Laboratoires/Reverse-Engineering/index.html">Ouvrir la fiche du projet ↗</a></p>
+</section><section class="chapter" id="cloud">
+<h2>Cloud Security Cosmographer · Audit AWS</h2>
+<p class="intro">Une règle de configuration est plus facile à expliquer quand le lecteur voit la ressource et ses relations. Le laboratoire cartographie un inventaire AWS synthétique puis compare les constats avant et après correction.</p>
+<ol class="pipeline" aria-label="Fonctionnement"><li><strong>Inventaire</strong><span>Huit ressources</span></li><li><strong>Contexte</strong><span>Relations AWS</span></li><li><strong>Audit</strong><span>Dix contrôles identiques</span></li><li><strong>Comparaison</strong><span>Vues et exports</span></li></ol>
+<h3>Démarche</h3>
+<ol class="methods"><li><h3>Structurer l’inventaire</h3><p>Huit ressources de référence décrivent notamment le réseau, les instances, les identités et le stockage. La carte rend visibles les relations utilisées pour interpréter les constats.</p></li><li><h3>Établir la mesure initiale</h3><p>Dix contrôles inspectent les attributs des ressources. Chaque constat rattache une règle et une correction à la ressource concernée.</p></li><li><h3>Rejouer les contrôles</h3><p>Les mêmes dix contrôles s’appliquent à l’inventaire durci. Les vues de détail et les exports ont été vérifiés pour relier chaque résultat à sa configuration.</p></li></ol>
+<h3>Résultats et preuves</h3>
+<figure class="evidence" id="figure-11">
+<a class="image-link" href="../ressources/visuels/case-3-1.png" aria-label="Agrandir la figure 11"><img src="../ressources/visuels/case-3-1.png" alt="Carte des ressources" loading="lazy"></a>
+<figcaption><span>Figure 11</span><strong>Carte des ressources</strong><p>Le détail du VPC fournit le contexte réseau et les relations utiles à l’interprétation des contrôles.</p></figcaption>
+</figure><figure class="evidence" id="figure-12">
+<a class="image-link" href="../ressources/visuels/case-3-2.png" aria-label="Agrandir la figure 12"><img src="../ressources/visuels/case-3-2.png" alt="Configuration initiale" loading="lazy"></a>
+<figcaption><span>Figure 12</span><strong>Configuration initiale</strong><p>Dix constats apparaissent sur la configuration initiale. La vue associe chacun à une cause et à une correction.</p></figcaption>
+</figure><figure class="evidence" id="figure-13">
+<a class="image-link" href="../ressources/visuels/case-3-3.png" aria-label="Agrandir la figure 13"><img src="../ressources/visuels/case-3-3.png" alt="Configuration durcie" loading="lazy"></a>
+<figcaption><span>Figure 13</span><strong>Configuration durcie</strong><p>Le compteur revient à zéro sur la configuration durcie, avec le même jeu de dix contrôles.</p></figcaption>
+</figure><figure class="evidence" id="figure-14">
+<a class="image-link" href="../ressources/visuels/docker-cloud-hub.png" aria-label="Agrandir la figure 14"><img src="../ressources/visuels/docker-cloud-hub.png" alt="Image Cloud Cosmographer sur Docker Hub" loading="lazy"></a>
+<figcaption><span>Figure 14</span><strong>Image Cloud Cosmographer sur Docker Hub</strong><p>Le registre indique le tag de l’image et son architecture. Cette preuve situe la version distribuée du laboratoire.</p></figcaption>
+</figure>
+<p class="finding">Dix constats avant durcissement, zéro après. La mesure porte sur les contrôles implémentés et sur les configurations synthétiques du laboratoire.</p>
+<p><a class="text" href="../01-Laboratoires/Cloud-Security/index.html">Ouvrir la fiche du projet ↗</a></p>
+</section><section class="chapter" id="ctf">
+<h2>CTFd · Parcours de six défis locaux</h2>
+<p class="intro">Le laboratoire CTF transforme les thèmes du portfolio en exercices courts. Le participant part d’un énoncé, consulte une pièce ou un indice, puis reçoit un verdict sur la réponse soumise.</p>
+<ol class="pipeline" aria-label="Fonctionnement"><li><strong>Catalogue</strong><span>Choix du défi</span></li><li><strong>Analyse</strong><span>Énoncé, pièce et indice</span></li><li><strong>Soumission</strong><span>Réponse dans CTFd</span></li><li><strong>Résultat</strong><span>Verdict vérifié</span></li></ol>
+<h3>Démarche</h3>
+<ol class="methods"><li><h3>Rédiger les défis</h3><p>Les six exercices sont répartis entre OSINT fictif, cryptographie classique, forensic, analyse de journaux, lecture de code C et audit cloud. Chaque défi dispose de sa propre ressource.</p></li><li><h3>Configurer le catalogue local</h3><p>Les défis, les indices et les réponses attendues ont été chargés dans CTFd. Les catégories et le barème permettent de lire le parcours côté participant.</p></li><li><h3>Tester les verdicts</h3><p>Le parcours de validation a été contrôlé d’abord sur une instance de test, puis les six entrées ont été vérifiées dans CTFd permanent. Les essais corrects et incorrects donnent les verdicts attendus.</p></li></ol>
+
+<h3>Les six défis du catalogue</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Défi</th><th scope="col">Compétence travaillée</th></tr></thead><tbody>
+<tr><th scope="row">Annuaire de la base Nacre</th><td>Croiser les entrées d’un dossier OSINT fictif.</td></tr>
+<tr><th scope="row">Chiffrement de César</th><td>Appliquer un décalage sur un exemple pédagogique.</td></tr>
+<tr><th scope="row">Carnet de terrain</th><td>Extraire un élément d’attribution dans des métadonnées.</td></tr>
+<tr><th scope="row">Connexion inhabituelle</th><td>Regrouper les événements d’un journal et repérer une séquence.</td></tr>
+<tr><th scope="row">Suivre le programme</th><td>Lire une condition C et prévoir le chemin exécuté.</td></tr>
+<tr><th scope="row">Stockage fictif</th><td>Contrôler le paramètre d’accès public d’un stockage simulé.</td></tr>
+</tbody></table></div><h3>Résultats et preuves</h3>
+<figure class="evidence" id="figure-15">
+<a class="image-link" href="../ressources/visuels/case-4-3.png" aria-label="Agrandir la figure 15"><img src="../ressources/visuels/case-4-3.png" alt="Catalogue des six défis dans CTFd" loading="lazy"></a>
+<figcaption><span>Figure 15</span><strong>Catalogue des six défis dans CTFd</strong><p>Les entrées et le barème visibles confirment la présence des six exercices dans le catalogue permanent.</p></figcaption>
+</figure><figure class="evidence" id="figure-16">
+<a class="image-link" href="../ressources/visuels/case-4-1.png" aria-label="Agrandir la figure 16"><img src="../ressources/visuels/case-4-1.png" alt="Vue participant du CTF" loading="lazy"></a>
+<figcaption><span>Figure 16</span><strong>Vue participant du CTF</strong><p>Les cartes montrent la navigation par catégorie. Cette vue documente l’accès aux exercices et complète le contrôle des verdicts.</p></figcaption>
+</figure>
+<figure class="evidence" id="figure-17">
+<a class="image-link" href="../ressources/visuels/case-4-2.png" aria-label="Agrandir la figure 17"><img src="../ressources/visuels/case-4-2.png" alt="Confirmation de validation dans CTFd" loading="lazy"></a>
+<figcaption><span>Figure 17</span><strong>Verdict après soumission dans CTFd</strong><p>Le message « Flag accepté » montre le résultat d’une soumission correcte. Le champ de réponse est vide dans la capture, ce qui permet de documenter le verdict sans dévoiler la réponse.</p></figcaption>
+</figure>
+<p class="finding">Six défis et leurs pièces sont consultables sur le portfolio public. Les soumissions ont été vérifiées dans l’instance CTFd locale.</p>
+<p><a class="text" href="../02-CTF/index.html">Ouvrir la fiche du projet ↗</a></p>
+</section><section class="chapter" id="docker">
+<h2>Docker Security Auditor · Audit avant exécution</h2>
+<p class="intro">Un score d’audit doit permettre de retrouver les options à corriger. Le laboratoire compare des configurations de référence, puis rattache les écarts à une règle et à une recommandation.</p>
+<ol class="pipeline" aria-label="Fonctionnement"><li><strong>Entrées</strong><span>Dockerfile et Compose</span></li><li><strong>Lecture</strong><span>Règles de configuration</span></li><li><strong>Résultat</strong><span>Constats et score</span></li><li><strong>Action</strong><span>Recommandations et export</span></li></ol>
+<h3>Démarche</h3>
+<ol class="methods"><li><h3>Préparer trois profils</h3><p>Les profils sécurisé, intermédiaire et risqué varient notamment les privilèges, l’utilisateur, les montages et les ports exposés.</p></li><li><h3>Appliquer les règles</h3><p>Le moteur examine la configuration Compose et le Dockerfile avant de démarrer le service. Le barème retire 20 points par constat élevé et 8 par constat moyen, avec un plancher à zéro.</p></li><li><h3>Vérifier l’interface et les sorties</h3><p>Le formulaire, le refus d’une saisie JSON invalide, les recommandations et les exports ont été contrôlés. Les écarts sont associés à leur cause.</p></li></ol>
+<h3>Résultats et preuves</h3>
+<figure class="evidence" id="figure-18">
+<a class="image-link" href="../ressources/visuels/case-5-3.png" aria-label="Agrandir la figure 18"><img src="../ressources/visuels/case-5-3.png" alt="Saisie du Dockerfile et de la configuration" loading="lazy"></a>
+<figcaption><span>Figure 18</span><strong>Saisie du Dockerfile et de la configuration</strong><p>Cet écran montre le point d’entrée de l’audit. Le même formulaire sert à soumettre chaque profil de référence.</p></figcaption>
+</figure><figure class="evidence" id="figure-19">
+<a class="image-link" href="../ressources/visuels/case-5-1.png" aria-label="Agrandir la figure 19"><img src="../ressources/visuels/case-5-1.png" alt="Comparaison des profils" loading="lazy"></a>
+<figcaption><span>Figure 19</span><strong>Comparaison des profils</strong><p>Les scores 100, 84 et 0 distinguent les trois configurations avec le barème du laboratoire.</p></figcaption>
+</figure><figure class="evidence" id="figure-20">
+<a class="image-link" href="../ressources/visuels/case-5-2.png" aria-label="Agrandir la figure 20"><img src="../ressources/visuels/case-5-2.png" alt="Explication des constats du profil risqué" loading="lazy"></a>
+<figcaption><span>Figure 20</span><strong>Explication des constats du profil risqué</strong><p>Les recommandations permettent de remonter du score aux options précises à modifier.</p></figcaption>
+</figure><figure class="evidence" id="figure-21">
+<a class="image-link" href="../ressources/visuels/docker-code.png" aria-label="Agrandir la figure 21"><img src="../ressources/visuels/docker-code.png" alt="Rattachement d’une option à un constat" loading="lazy"></a>
+<figcaption><span>Figure 21</span><strong>Rattachement d’une option à un constat</strong><p>Le code associe la condition privileged au constat correspondant. Les blocs suivants distinguent les vérifications de l’utilisateur et des montages.</p></figcaption>
+</figure>
+<p class="finding">Les scores décrivent les trois profils et le barème local. La correction est guidée par les constats détaillés.</p>
+<p><a class="text" href="../01-Laboratoires/Docker-Auditor/index.html">Ouvrir la fiche du projet ↗</a></p>
+</section><section class="chapter" id="portfolio">
+<h2>Portfolio · Structure et vérification de la publication</h2>
+<p class="intro">Le portfolio permet au responsable de parcourir les résultats sans installer les laboratoires. Les fiches regroupent le problème, la méthode, les résultats et les éléments qui permettent de les vérifier.</p>
+<ol class="pipeline" aria-label="Fonctionnement"><li><strong>Dépôts</strong><span>Code et preuves</span></li><li><strong>Fiches</strong><span>Questions et résultats</span></li><li><strong>Publication</strong><span>GitHub Pages</span></li><li><strong>Vérification</strong><span>Navigation et visuels</span></li></ol>
+<h3>Démarche</h3>
+<ol class="methods"><li><h3>Organiser le parcours</h3><p>Les projets techniques, le CTF et les plateformes ont leurs propres entrées. Les liens depuis Deep Purple et Reverse Engineering dirigent le lecteur vers les validations associées.</p></li><li><h3>Préserver la consultation locale</h3><p>Les pages référencent des fichiers relatifs et utilisent les visuels conservés dans le dépôt. Les parcours existants ont été vérifiés en local et à une largeur mobile.</p></li><li><h3>Publier et vérifier</h3><p>GitHub Pages sert le portfolio du compte haitamgit. Après la publication des preuves des plateformes, les trois fiches et les images TryHackMe ont été vérifiées par leur URL publique.</p></li></ol>
+<h3>Résultats et preuves</h3>
+<figure class="evidence" id="figure-22">
+<a class="image-link" href="../ressources/visuels/portfolio-desktop.png" aria-label="Agrandir la figure 22"><img src="../ressources/visuels/portfolio-desktop.png" alt="Exemple de navigation sur écran large" loading="lazy"></a>
+<figcaption><span>Figure 22</span><strong>Exemple de navigation sur écran large</strong><p>Cette vue documente l’accès aux études de cas depuis l’accueil. Les fiches actuelles donnent également accès aux validations des plateformes.</p></figcaption>
+</figure><figure class="evidence" id="figure-23">
+<a class="image-link" href="../ressources/visuels/portfolio-mobile.png" aria-label="Agrandir la figure 23"><img src="../ressources/visuels/portfolio-mobile.png" alt="Exemple de lecture sur mobile" loading="lazy"></a>
+<figcaption><span>Figure 23</span><strong>Exemple de lecture sur mobile</strong><p>Cette vue illustre la présentation mobile du portfolio avant la réorganisation du dossier. Les liens et visuels relatifs restent la base de la navigation locale.</p></figcaption>
+</figure><figure class="evidence" id="figure-24">
+<a class="image-link" href="../ressources/visuels/github-public.png" aria-label="Agrandir la figure 24"><img src="../ressources/visuels/github-public.png" alt="Dépôts GitHub du compte haitamgit" loading="lazy"></a>
+<figcaption><span>Figure 24</span><strong>Dépôts GitHub du compte haitamgit</strong><p>La page du compte identifie le propriétaire des dépôts. Les liens du portfolio ouvrent les fiches et leurs ressources de référence.</p></figcaption>
+</figure>
+<p class="finding">Les projets et leurs preuves sont consultables sur GitHub Pages et depuis les fichiers du dépôt.</p>
+<p><a class="text" href="../index.html">Ouvrir la fiche du projet ↗</a></p>
+</section>
+<section class="chapter" id="plateformes"><h2>Parcours vérifié sur les plateformes</h2>
+<p class="intro">La sélection centrale compte six activités. Root-Me apporte deux défis liés à Deep Purple et Reverse Engineering. HTB Academy couvre les fondamentaux Linux et Windows. TryHackMe complète le parcours par deux mises en pratique en collecte de journaux et analyse SIEM.</p>
+<p><a class="text" href="../03-Plateformes/index.html">Ouvrir les profils et les fiches de validation ↗</a></p>
+<figure class="evidence" id="figure-25">
+<a class="image-link" href="../ressources/visuels/rootme-activite.jpg" aria-label="Agrandir la figure 25"><img src="../ressources/visuels/rootme-activite.jpg" alt="Root-Me · 3 défis et 35 points" loading="lazy"></a>
+<figcaption><span>Figure 25</span><strong>Root-Me · 3 défis et 35 points</strong><p>Haitam.Khoumri apparaît avec les défis Fichier supprimé, Analyse de logs – attaque web et ELF x86 – 0 protection dans son activité. L’analyse web a rapproché les horodatages de 84 requêtes. Le défi ELF a été validé par lecture statique de main et de .rodata.</p></figcaption>
+</figure><figure class="evidence" id="figure-26">
+<a class="image-link" href="../ressources/visuels/htb-windows.jpg" aria-label="Agrandir la figure 26"><img src="../ressources/visuels/htb-windows.jpg" alt="HTB Academy · Windows Fundamentals terminé" loading="lazy"></a>
+<figcaption><span>Figure 26</span><strong>HTB Academy · Windows Fundamentals terminé</strong><p>L’écran affiche la confirmation du module sur le compte HaitamKhoumri. Les 15 sections couvrent notamment les permissions, PowerShell, WMI et le registre. Linux Fundamentals et Intro to Academy ont également été terminés.</p></figcaption>
+</figure><figure class="evidence" id="figure-27">
+<a class="image-link" href="../ressources/visuels/tryhackme-logs.jpg" aria-label="Agrandir la figure 27"><img src="../ressources/visuels/tryhackme-logs.jpg" alt="TryHackMe · Intro to Logs" loading="lazy"></a>
+<figcaption><span>Figure 27</span><strong>TryHackMe · Intro to Logs</strong><p>Le compte haitam.khoumri a validé sept tâches. Dans le laboratoire, le journal SSH a montré 119 entrées visant le même nom d’utilisateur. La comparaison avec les traces cron a permis de relever une activité inhabituelle.</p></figcaption>
+</figure><figure class="evidence" id="figure-28">
+<a class="image-link" href="../ressources/visuels/tryhackme-siem.jpg" aria-label="Agrandir la figure 28"><img src="../ressources/visuels/tryhackme-siem.jpg" alt="TryHackMe · Introduction to SIEM" loading="lazy"></a>
+<figcaption><span>Figure 28</span><strong>TryHackMe · Introduction to SIEM</strong><p>Le compte haitam.khoumri a validé sept tâches. L’exercice relie un événement Windows 4688 à un processus, un utilisateur et un poste. La simulation a confirmé le verdict de vrai positif et l’isolement du poste.</p></figcaption>
+</figure>
+</section><section class="chapter" id="bilan"><h2>Bilan de validation</h2>
+<p>Les essais du laboratoire documentent les comportements vérifiés sur les jeux annoncés. Les captures des plateformes montrent les validations rattachées aux comptes. Les fiches du portfolio relient chaque preuve à la compétence travaillée et aux détails du projet.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Projet</th><th scope="col">Résultat vérifié</th></tr></thead><tbody>
+<tr><th scope="row">Deep Purple</th><td>3 sur 5 puis 5 sur 5 sur le même jeu, avec deux contrôles négatifs.</td></tr>
+<tr><th scope="row">Reverse Engineering</th><td>Douze exécutables compilés. Deux valeurs de retour observées dans GDB.</td></tr>
+<tr><th scope="row">Audit AWS</th><td>10 puis 0 constats sur deux configurations de référence.</td></tr>
+<tr><th scope="row">CTFd</th><td>Six défis et verdicts vérifiés dans le laboratoire.</td></tr>
+<tr><th scope="row">Audit Docker</th><td>Trois profils évalués à 100, 84 et 0 avec le même barème.</td></tr>
+<tr><th scope="row">Portfolio</th><td>Navigation locale, consultation mobile et publication GitHub Pages vérifiées.</td></tr>
+</tbody></table></div>
+<p><a class="text" href="https://github.com/haitamgit/cybersecurity-learning-portfolio">Consulter le dépôt du portfolio ↗</a></p>
+</section></div></main><footer><div class="shell">Haitam Khoumri</div></footer></body></html>

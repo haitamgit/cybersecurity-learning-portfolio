@@ -4,7 +4,7 @@ Present technical projects, public profiles and learning resources in a static s
 
 ## Portfolio public
 
-[Consulter le portfolio et les rapports](https://haitamgit.github.io/cybersecurity-learning-portfolio/)
+[Consulter le portfolio et les rapports](https://haitamgit.github.io/cybersecurity-learning-portfolio/) · [Rapport technique complet](https://haitamgit.github.io/cybersecurity-learning-portfolio/01-Laboratoires/rapport.html)
 
 | Projet | Résultat et contribution |
 | --- | --- |
